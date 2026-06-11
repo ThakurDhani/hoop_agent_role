@@ -1,0 +1,31 @@
+---
+- name: Create hoop directory
+  file:
+    path: /etc/hoop
+    state: directory
+    mode: "0755"
+
+- name: Deploy agent.env
+  template:
+    src: agent.env.j2
+    dest: /etc/hoop/agent.env
+    owner: root
+    group: root
+    mode: "0600"
+  notify:
+    - restart hoop-agent
+
+- name: Deploy hoop login script
+  template:
+    src: hoop-login.sh.j2
+    dest: /usr/local/bin/hoop-login.sh
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Configure sudoers
+  copy:
+    dest: /etc/sudoers.d/hoop-nopwd
+    content: |
+      {{ hoop_service_user }} ALL=(ALL) NOPASSWD: /bin/su
+    mode: "0440"

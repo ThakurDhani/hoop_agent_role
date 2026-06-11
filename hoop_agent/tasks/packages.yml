@@ -1,0 +1,13 @@
+---
+- name: Install required packages
+  apt:
+    name:
+      - sssd
+      - libnss-sss
+      - libpam-sss
+      - ldap-utils
+      - sssd-tools
+      - oddjob
+      - oddjob-mkhomedir
+    state: present
+    update_cache: yes

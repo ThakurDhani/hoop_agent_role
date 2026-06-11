@@ -1,0 +1,18 @@
+#!/bin/bash
+
+LDAP_USER=$(ldapsearch -x \
+  -H {{ ldap_uri }} \
+  -D "{{ ldap_bind_dn }}" \
+  -w "{{ ldap_bind_password }}" \
+  -b "{{ ldap_user_search_base }}" \
+  "mail=$HOOP_USER_EMAIL" uid loginShell 2>/dev/null)
+
+USERNAME=$(echo "$LDAP_USER" | grep "^uid:" | awk '{print $2}')
+USER_SHELL=$(echo "$LDAP_USER" | grep "^loginShell:" | awk '{print $2}')
+
+if [ -z "$USERNAME" ]; then
+  echo "User not found for email: $HOOP_USER_EMAIL"
+  exit 1
+fi
+
+exec sudo su - "$USERNAME"

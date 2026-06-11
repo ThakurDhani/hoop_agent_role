@@ -1,0 +1,14 @@
+---
+- name: restart sssd
+  service:
+    name: sssd
+    state: restarted
+
+- name: restart hoop-agent
+  service:
+    name: hoop-agent
+    state: restarted
+
+- name: reload systemd
+  systemd:
+    daemon_reload: true

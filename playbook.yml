@@ -1,0 +1,7 @@
+---
+- name: Deploy Hoop Agent
+  hosts: host
+  become: yes
+
+  roles:
+    - hoop_agent

@@ -1,0 +1,17 @@
+---
+- name: Deploy hoop-agent service
+  template:
+    src: hoop-agent.service.j2
+    dest: /etc/systemd/system/hoop-agent.service
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+    - reload systemd
+    - restart hoop-agent
+
+- name: Enable hoop-agent
+  service:
+    name: hoop-agent
+    enabled: yes
+    state: started

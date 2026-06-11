@@ -1,0 +1,16 @@
+---
+hoop_version: "1.38.13"
+
+ldap_uri: "ldap://13.232.241.178"
+
+ldap_domain: "opstree.com"
+
+ldap_search_base: "dc=opstree,dc=com"
+
+ldap_user_search_base: "ou=users,dc=opstree,dc=com"
+
+ldap_group_search_base: "ou=groups,dc=opstree,dc=com"
+
+ldap_bind_dn: "cn=admin,dc=opstree,dc=com"
+
+hoop_service_user: ubuntu

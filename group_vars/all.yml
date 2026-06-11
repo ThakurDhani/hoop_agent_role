@@ -1,0 +1,5 @@
+ldap_uri: ldap://13.232.241.178
+
+ldap_bind_dn: cn=admin,dc=opstree,dc=com
+
+ldap_bind_password: admin

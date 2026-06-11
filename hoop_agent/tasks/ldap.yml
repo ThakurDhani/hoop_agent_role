@@ -1,0 +1,20 @@
+---
+- name: Configure sssd
+  template:
+    src: sssd.conf.j2
+    dest: /etc/sssd/sssd.conf
+    owner: root
+    group: root
+    mode: "0600"
+  notify:
+    - restart sssd
+
+- name: Enable sssd
+  service:
+    name: sssd
+    enabled: yes
+    state: started
+
+- name: Enable mkhomedir
+  command: pam-auth-update --enable mkhomedir
+  changed_when: false

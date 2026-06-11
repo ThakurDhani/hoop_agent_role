@@ -1,0 +1,7 @@
+---
+- import_tasks: packages.yml
+- import_tasks: ldap.yml
+- import_tasks: hoop_install.yml
+- import_tasks: hoop_config.yml
+- import_tasks: hoop_service.yml
+- import_tasks: validation.yml

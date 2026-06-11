@@ -1,0 +1,38 @@
+[sssd]
+services = nss, pam
+config_file_version = 2
+domains = {{ ldap_domain }}
+
+[nss]
+
+[pam]
+
+[domain/{{ ldap_domain }}]
+
+id_provider = ldap
+auth_provider = ldap
+access_provider = permit
+chpass_provider = ldap
+
+ldap_uri = {{ ldap_uri }}
+
+ldap_search_base = {{ ldap_search_base }}
+
+ldap_default_bind_dn = {{ ldap_bind_dn }}
+ldap_default_authtok_type = password
+ldap_default_authtok = {{ ldap_bind_password }}
+
+ldap_tls_reqcert = never
+ldap_id_use_start_tls = false
+ldap_auth_disable_tls_never_use_in_production = true
+
+ldap_schema = rfc2307
+
+ldap_user_search_base = {{ ldap_user_search_base }}
+ldap_group_search_base = {{ ldap_group_search_base }}
+
+ldap_user_object_class = posixAccount
+ldap_group_object_class = posixGroup
+
+cache_credentials = true
+enumerate = true

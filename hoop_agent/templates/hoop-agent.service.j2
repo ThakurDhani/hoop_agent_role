@@ -1,0 +1,14 @@
+[Unit]
+Description=Hoop Agent
+After=network.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/hoop/agent.env
+ExecStart=/usr/local/bin/hoop start agent
+Restart=always
+RestartSec=5
+User={{ hoop_service_user }}
+
+[Install]
+WantedBy=multi-user.target

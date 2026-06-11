@@ -1,0 +1,28 @@
+---
+- name: Check hoop binary
+  stat:
+    path: /usr/local/bin/hoop
+  register: hoop_binary
+
+- name: Download hoop
+  get_url:
+    url: "https://releases.hoop.dev/release/{{ hoop_version }}/hoop_{{ hoop_version }}_Linux_x86_64.tar.gz"
+    dest: /tmp/hoop.tar.gz
+  when: not hoop_binary.stat.exists
+
+- name: Extract hoop archive
+  unarchive:
+    src: /tmp/hoop.tar.gz
+    dest: /tmp
+    remote_src: true
+  when: not hoop_binary.stat.exists
+
+- name: Install hoop binary
+  copy:
+    src: /tmp/hoop
+    dest: /usr/local/bin/hoop
+    owner: root
+    group: root
+    mode: "0755"
+    remote_src: true
+  when: not hoop_binary.stat.exists

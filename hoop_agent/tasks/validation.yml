@@ -1,0 +1,17 @@
+---
+- name: Verify hoop installation
+  command: hoop version
+  register: hoop_version_check
+  changed_when: false
+
+- debug:
+    var: hoop_version_check.stdout
+
+- name: Verify LDAP users
+  command: getent passwd dhani
+  register: ldap_user_check
+  failed_when: false
+  changed_when: false
+
+- debug:
+    var: ldap_user_check.stdout
